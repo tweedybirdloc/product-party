@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="options.css">
+  <title>Product Party — Settings</title>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-icon">{}</div>
+      <h1>Extraction Settings</h1>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Clean Mode Specifications</h2>
+      <p class="section-desc">Fine-tune exactly what the parser does when you choose "Clean" mode for your export.</p>
+      
+      <div class="settings-row">
+        <label class="toggle-switch">
+          <input type="checkbox" id="stripHtmlToggle">
+          <span class="slider"></span>
+        </label>
+        <div class="toggle-label">
+          <strong>Strip HTML Tags from Descriptions</strong>
+          <span class="sub">Removes &lt;p&gt;, &lt;strong&gt;, and &lt;br&gt; tags from Body_HTML.</span>
+        </div>
+      </div>
+
+      <div class="settings-row mt-12">
+        <label class="toggle-switch">
+          <input type="checkbox" id="excludeBodyToggle">
+          <span class="slider"></span>
+        </label>
+        <div class="toggle-label">
+          <strong>Exclude Body_HTML Column</strong>
+          <span class="sub">Drops the long product description column entirely for a tighter spreadsheet.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h2 class="section-title">Naming Conventions</h2>
+      <div class="settings-row">
+        <div class="toggle-label" style="width: 50%;">
+          <strong>Filename Structure</strong>
+        </div>
+        <select id="filenameSelect" class="custom-select" style="width: 50%;">
+          <option value="store">Store Name (e.g., allbirds_catalog.csv)</option>
+          <option value="date">Date Prefix (e.g., 20260328_products.csv)</option>
+        </select>
+      </div>
+    </div>
+
+
+
+    <div id="saveToast" class="toast">Settings Saved!</div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

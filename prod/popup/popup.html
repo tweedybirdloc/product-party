@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+  <title>Product Party</title>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-icon">{}</div>
+    <h3>Product Party</h3>
+    <div class="settings-btn" id="openSettings" title="Options">⚙️</div>
+  </div>
+
+  <div id="statusBadge" class="status-badge checking">
+    Checking store...
+  </div>
+  
+  <div id="dashboardCard" class="card overview-card" style="display:none;">
+    <div class="store-stats">
+      <div class="stat"><span class="label">Currency</span><strong id="storeCurrency">USD</strong></div>
+      <div class="stat"><span class="label">Theme</span><strong id="storeTheme">Unknown</strong></div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="description" id="productDesc">Detecting product data...</div>
+    <div id="productPreview" class="preview-box" style="display:none;">
+       <img id="previewImg" src="" alt="">
+       <div class="preview-data">
+          <strong id="previewTitle">Loading...</strong>
+          <span class="sub" id="previewPrice">...</span>
+          <span class="sub" id="previewVariants">...</span>
+       </div>
+    </div>
+    <div class="action-row">
+      <button id="btnProduct" class="btn primary btn-icon" disabled>
+        Extract Data
+      </button>
+      <button id="btnImages" class="btn secondary btn-icon" disabled title="Download Image ZIP">
+        Images ZIP
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="description" id="catalogDesc">Extract store data.</div>
+    <div class="input-group">
+      <select id="catalogLimit" class="custom-select">
+        <option value="50">First 50 Products</option>
+        <option value="all">Entire Catalog</option>
+        <option value="page" id="pageOption">Visible on Page (0 items)</option>
+      </select>
+    </div>
+    <div class="action-row">
+      <button id="btnCatalog" class="btn primary btn-icon" disabled>
+        Download
+      </button>
+      <button id="btnBrandKit" class="btn secondary btn-icon" disabled title="Extract Brand Kit">
+        Brand Kit
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="settings-row">
+      <span class="setting-name">Format</span>
+      <select id="formatSelect" class="custom-select small">
+        <option value="csv">CSV (Sheet)</option>
+        <option value="json">Raw JSON</option>
+      </select>
+    </div>
+    <div class="settings-row mt-8">
+      <span class="setting-name">Mode</span>
+      <select id="dataModeSelect" class="custom-select small">
+        <option value="clean">Clean</option>
+        <option value="raw">Raw</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <label class="toggle-switch">
+      <input type="checkbox" id="autoDetectToggle">
+      <span class="slider"></span>
+    </label>
+    <div class="toggle-label">
+      <strong>Auto-Detect Store</strong>
+      <span class="sub" id="autoDetectStatus">Run on all sites</span>
+    </div>
+  </div>
+
+
+
+  <script src="popup.js"></script>
+</body>
+</html>
